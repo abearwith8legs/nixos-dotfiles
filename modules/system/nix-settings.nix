@@ -6,6 +6,9 @@
   nix.settings = {
     trusted-users = [ "root" "rowan" ];
 
+    # Deduplicate identical files in /nix/store automatically
+    auto-optimise-store = true;
+
     # Cachix binary caches to avoid compiling wine-astral from source
     substituters = [
       "https://cache.nixos.org"
@@ -15,6 +18,13 @@
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
       "nix-citizen.cachix.org-1:lPMkWc2X8XD4/7YPEEwXKKBg+SVbYTVrAaLA2wQTKCo="
     ];
+  };
+
+  # Automatic garbage collection for old generations and unreferenced packages
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 7d";
   };
 
   nixpkgs.config.permittedInsecurePackages = [
@@ -43,7 +53,6 @@
   };
 
   virtualisation.waydroid.enable = true;
-  
 
   # Experimental
   nix.extraOptions = "experimental-features = nix-command flakes";
