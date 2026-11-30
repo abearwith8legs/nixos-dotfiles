@@ -1,11 +1,5 @@
 { config, pkgs, lib, inputs, ... }:
 let
-  # Obsidian 1.15.1 crashes on startup with Electron 45.4.1 (TypeError reading
-  # 'origin' in main.js). Run it on an older Electron until that is sorted out.
-  # Change this one string to try another version, for example "electron_43".
-  # Check that it exists first: nix eval nixpkgs#electron_44.version
-  obsidianElectron = "electron_44";
-
   pythonEnv = pkgs.python3.withPackages (p: with p; [
     fiona
     geopandas
@@ -18,10 +12,6 @@ let
 in {
   nixpkgs.overlays = [
     (final: prev: {
-      obsidian = prev.obsidian.override {
-        electron = final.${obsidianElectron};
-      };
-
       floorp-bin-unwrapped = prev.floorp-bin-unwrapped.overrideAttrs (oldAttrs: rec {
         version = "12.16.4";
         src = prev.fetchurl {
@@ -84,7 +74,6 @@ in {
     kdePackages.okular
     libreoffice
     onlyoffice-desktopeditors
-    obsidian
     pdfarranger
     googleearth-pro
    (pkgs.symlinkJoin {
