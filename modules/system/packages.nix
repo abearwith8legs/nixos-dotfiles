@@ -100,6 +100,7 @@ in {
     krita
     pinta
     aseprite
+    birdfont
 
     # --- Media, Audio & TTS ---
     alsa-utils
