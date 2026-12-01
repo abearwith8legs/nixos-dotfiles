@@ -179,6 +179,7 @@ in {
 
     # --- System Management & GUI Tools ---
     fsearch
+    fd
     inputs.nix-software-center.packages.${pkgs.stdenv.hostPlatform.system}.nix-software-center
     wl-clipboard
 

@@ -26,7 +26,6 @@
     };
   };
 
-  # Make sure nix-citizen is explicitly destructured here:
   outputs = { self, nixpkgs, home-manager, plasma-manager, nix-software-center, spicetify-nix, nix-citizen, ... }@inputs:
   let
     mkHost = hostname: nixpkgs.lib.nixosSystem {
@@ -35,7 +34,6 @@
         ./hosts/${hostname}/hardware-configuration.nix
         ./hosts/${hostname}/configuration.nix
 
-        # Now nix-citizen is recognized in scope:
         nix-citizen.nixosModules.default
 
         home-manager.nixosModules.home-manager
@@ -49,7 +47,11 @@
             spicetify-nix.homeManagerModules.default
           ];
 
-          home-manager.users.rowan = import ./modules/home;
+          home-manager.users.rowan = {
+            imports = [ ./modules/home ];
+            home.enableNixpkgsReleaseCheck = false;
+          };
+          
           home-manager.backupFileExtension = "hm-backup";
         }
       ];
