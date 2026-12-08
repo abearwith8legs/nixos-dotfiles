@@ -110,11 +110,21 @@
   programs.obs-studio = {
     enable = true;
     enableVirtualCamera = false;
+    package = pkgs.symlinkJoin {
+      name = "obs-studio-jack";
+      paths = [ pkgs.obs-studio ];
+      nativeBuildInputs = [ pkgs.makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/obs \
+          --prefix LD_LIBRARY_PATH : "${pkgs.pipewire.jack}/lib"
+      '';
+    };
     plugins = with pkgs.obs-studio-plugins; [
       obs-backgroundremoval
       obs-retro-effects
     ];
   };
+
 
   boot.extraModulePackages = [
     (config.boot.kernelPackages.v4l2loopback.overrideAttrs (old: {
