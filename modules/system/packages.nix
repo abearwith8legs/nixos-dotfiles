@@ -113,6 +113,17 @@ in {
     speechd
     spotatui
     newsflash
+    (symlinkJoin {
+      name = "carla-wrapped";
+      paths = [ carla ];
+      buildInputs = [ makeWrapper ];
+      postBuild = ''
+        wrapProgram $out/bin/carla \
+          --prefix LD_LIBRARY_PATH : "${pipewire.jack}/lib:${lib.makeLibraryPath config.programs.nix-ld.libraries}"
+      '';
+    })
+    qpwgraph
+    pipewire.jack
 
     # --- Gaming & Launchers ---
     gargoyle
@@ -183,6 +194,7 @@ in {
     fd
     inputs.nix-software-center.packages.${pkgs.stdenv.hostPlatform.system}.nix-software-center
     wl-clipboard
+    bulky
 
     # --- Disk, Hardware & Boot ---
     efibootmgr

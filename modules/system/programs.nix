@@ -112,6 +112,7 @@
     enableVirtualCamera = false;
     plugins = with pkgs.obs-studio-plugins; [
       obs-backgroundremoval
+      obs-retro-effects
     ];
   };
 
