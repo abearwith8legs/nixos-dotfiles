@@ -35,7 +35,9 @@
     alsa-lib
     libdrm
     mesa
+    libGL
     libxkbcommon
+    wayland
 
     # X11 libs commonly needed even under Wayland (XWayland compat)
     libX11
@@ -125,9 +127,6 @@
       obs-retro-effects
     ];
   };
-
-
-
 
   boot.extraModulePackages = [
     (config.boot.kernelPackages.v4l2loopback.overrideAttrs (old: {
