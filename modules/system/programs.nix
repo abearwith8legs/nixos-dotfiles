@@ -116,6 +116,7 @@
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''
         wrapProgram $out/bin/obs \
+          --set QT_QPA_PLATFORM xcb \
           --prefix LD_LIBRARY_PATH : "${pkgs.pipewire.jack}/lib"
       '';
     };
@@ -124,6 +125,8 @@
       obs-retro-effects
     ];
   };
+
+
 
 
   boot.extraModulePackages = [
