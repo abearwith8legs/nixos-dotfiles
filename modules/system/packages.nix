@@ -140,11 +140,6 @@ in {
     })
     waydroid
     beammp-launcher
-    (appimageTools.wrapType2 {
-      pname = "nexus";
-      version = "local";
-      src = ../../apps/Nexus-x86_64.appimage;
-    })
 
     # --- Gaming Utilities & Compatibility ---
     gamescope
