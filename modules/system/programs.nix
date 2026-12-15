@@ -35,9 +35,7 @@
     alsa-lib
     libdrm
     mesa
-    libGL
     libxkbcommon
-    wayland
 
     # X11 libs commonly needed even under Wayland (XWayland compat)
     libX11
@@ -50,8 +48,6 @@
     libgbm
   ];
 
-  programs.appimage.enable = true;
-  programs.appimage.binfmt = true;
   programs.gamemode = {
     enable = true;
     settings = {
