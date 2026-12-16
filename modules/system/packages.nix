@@ -57,6 +57,7 @@ in {
     vesktop
     zoom-us
     ladybird
+    firefox
 
     # --- Office, Notes & Productivity ---
     anki
