@@ -12,17 +12,6 @@ let
 in {
   nixpkgs.overlays = [
     (final: prev: {
-      floorp-bin-unwrapped = prev.floorp-bin-unwrapped.overrideAttrs (oldAttrs: rec {
-        version = "12.16.4";
-        src = prev.fetchurl {
-          url = "https://github.com/Floorp-Projects/Floorp/releases/download/v${version}/floorp-linux-x86_64.tar.xz";
-          sha256 = "5192fcf1ac000e0f5e56d08cb088de799671958573d2fe5d42b8352f1599bdf7";
-        };
-        passthru = (oldAttrs.passthru or { }) // {
-          libName = "floorp-bin-${version}";
-        };
-      });
-
       limo = prev.limo.overrideAttrs (oldAttrs: {
         postPatch = (oldAttrs.postPatch or "") + ''
           sed -i '1i #include <cstdint>' src/core/progressnode.h
@@ -63,11 +52,11 @@ in {
   environment.systemPackages = with pkgs; [
     # --- Web & Communication ---
     brave
-    floorp-bin
     stoat-desktop
     thunderbird
     vesktop
     zoom-us
+    ladybird
 
     # --- Office, Notes & Productivity ---
     anki
@@ -75,7 +64,6 @@ in {
     libreoffice
     onlyoffice-desktopeditors
     pdfarranger
-    googleearth-pro
    (pkgs.symlinkJoin {
       name = "qgis-wrapped";
       paths = [
@@ -100,7 +88,6 @@ in {
     krita
     pinta
     aseprite
-    birdfont
 
     # --- Media, Audio & TTS ---
     alsa-utils
@@ -221,5 +208,6 @@ in {
     python3Packages.fonttools
     python3Packages.fontforge
     harfbuzz
+    birdfont
   ];
 }
