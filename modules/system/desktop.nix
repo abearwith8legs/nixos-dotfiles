@@ -12,4 +12,8 @@
 
   # Enable CUPS to print documents.
   services.printing.enable = true;
+
+  # Plasma uses KWallet as the secret service; Nexus expects it.
+  # services.nix enables gnome-keyring for every host, so override it here.
+  services.gnome.gnome-keyring.enable = lib.mkForce false;
 }
