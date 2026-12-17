@@ -29,8 +29,8 @@
 
   networking.firewall = {
     enable = true;
-    allowedTCPPorts = [ 60723 12345 ];
-    allowedUDPPorts = [ 60723 12345 ];
+    allowedTCPPorts = [ 60723 12345 42420];
+    allowedUDPPorts = [ 60723 12345 42420];
   };
 
   # Network proxy
