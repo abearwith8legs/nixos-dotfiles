@@ -46,6 +46,15 @@
     libXfixes
     libXrandr
     libgbm
+
+    # Wayland/GL/Vulkan for winit + Slint apps (Nexus Launcher)
+    wayland
+    libGL
+    libglvnd
+    vulkan-loader
+    libXcursor
+    libXi
+    freetype
   ];
 
   programs.gamemode = {
