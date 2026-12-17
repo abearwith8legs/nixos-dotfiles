@@ -20,6 +20,7 @@
     ../../modules/system/reaper.nix
     ../../modules/system/vr.nix
     ../../modules/system/fonts.nix
+    ../../modules/system/nexus-launcher.nix
 
     ./desktop.nix
     ./filesystems.nix
