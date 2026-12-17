@@ -128,6 +128,7 @@ in {
     })
     waydroid
     beammp-launcher
+    vintagestory
 
     # --- Gaming Utilities & Compatibility ---
     gamescope
