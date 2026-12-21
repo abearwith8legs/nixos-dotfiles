@@ -84,5 +84,10 @@ services.pipewire = {
   # Ensure user is in lp and scanner groups
   users.users.rowan.extraGroups = [ "lp" "scanner" ];
 
-  services.envfs.enable = true;
+  services.envfs = {
+    enable = true;
+    extraFallbackPathCommands = ''
+      ln -s ${pkgs.python3}/bin/python3 $out/python3
+    '';
+  };
 }
