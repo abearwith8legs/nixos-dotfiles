@@ -36,7 +36,6 @@ services.pipewire = {
             "u" = "macro(u C-S-u 3 0 7 enter)";   # u̇
             "y" = "macro(C-S-u 1 e 8 f enter)";   # ẏ
             "t" = "macro(C-S-u 0 0 f e enter)";   # þ
-            ":" = "macro(C-S-u 0 2 d 0 enter)";   # ː
           };
           "alt+shift" = {
             "a" = "macro(C-S-u 2 2 6 enter)";     # Ȧ
@@ -44,6 +43,7 @@ services.pipewire = {
             "u" = "macro(U C-S-u 3 0 7 enter)";   # U̇
             "y" = "macro(C-S-u 1 e 8 e enter)";   # Ẏ
             "t" = "macro(C-S-u 0 0 d e enter)";   # Þ
+            "semicolon" = "macro(C-S-u 0 2 d 0 enter)";   # ː
           };
         };
       };
