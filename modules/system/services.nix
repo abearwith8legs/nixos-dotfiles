@@ -36,6 +36,7 @@ services.pipewire = {
             "u" = "macro(u C-S-u 3 0 7 enter)";   # u̇
             "y" = "macro(C-S-u 1 e 8 f enter)";   # ẏ
             "t" = "macro(C-S-u 0 0 f e enter)";   # þ
+            ":" = "macro(C-S-u 0 2 d 0 enter)";   # ː
           };
           "alt+shift" = {
             "a" = "macro(C-S-u 2 2 6 enter)";     # Ȧ
@@ -84,10 +85,11 @@ services.pipewire = {
   # Ensure user is in lp and scanner groups
   users.users.rowan.extraGroups = [ "lp" "scanner" ];
 
-  services.envfs = {
-    enable = true;
-    extraFallbackPathCommands = ''
-      ln -s ${pkgs.python3}/bin/python3 $out/python3
-    '';
-  };
+  # Nexus launcher looks for these at fixed paths (python3 for Proton, firefox for sign-in)
+    systemd.tmpfiles.rules = [
+    "L+ /usr/bin/python3 - - - - ${pkgs.python3}/bin/python3"
+    "L+ /usr/bin/firefox - - - - ${pkgs.firefox}/bin/firefox"
+    "d /lib 0755 root root -"
+    "L+ /lib/ld-linux.so.2 - - - - ${pkgs.pkgsi686Linux.glibc}/lib/ld-linux.so.2"
+  ];
 }

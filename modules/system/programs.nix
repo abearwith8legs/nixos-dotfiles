@@ -15,47 +15,55 @@
 
   programs.nix-ld.enable = true;
   programs.nix-ld.libraries = with pkgs; [
-    libusb1
-    systemd  # provides libudev
-    fontconfig
+      libusb1
+      systemd  # provides libudev
+      fontconfig
+      stdenv.cc.cc.lib  # provides libstdc++.so.6
 
-    # GTK/Electron runtime stack
-    glib
-    nss
-    nspr
-    atk
-    at-spi2-atk
-    at-spi2-core
-    cups
-    dbus
-    expat
-    gtk3
-    pango
-    cairo
-    alsa-lib
-    libdrm
-    mesa
-    libxkbcommon
+      # GTK/Electron runtime stack
+      glib
+      nss
+      nspr
+      atk
+      at-spi2-atk
+      at-spi2-core
+      cups
+      dbus
+      expat
+      gtk3
+      pango
+      cairo
+      alsa-lib
+      libpulseaudio
+      libdrm
+      mesa
+      libxkbcommon
 
-    # X11 libs commonly needed even under Wayland (XWayland compat)
-    libX11
-    libxcb
-    libXcomposite
-    libXdamage
-    libXext
-    libXfixes
-    libXrandr
-    libgbm
+      # Media / GStreamer / smartcard (for Wine/Proton runtimes)
+      gst_all_1.gstreamer
+      gst_all_1.gst-plugins-base
+      ffmpeg
+      pcsclite
 
-    # Wayland/GL/Vulkan for winit + Slint apps (Nexus Launcher)
-    wayland
-    libGL
-    libglvnd
-    vulkan-loader
-    libXcursor
-    libXi
-    freetype
-  ];
+      # X11 libs commonly needed even under Wayland (XWayland compat)
+      libX11
+      libxcb
+      libXcomposite
+      libXdamage
+      libXext
+      libXfixes
+      libXrandr
+      libgbm
+
+      # Wayland/GL/Vulkan for winit + Slint apps (Nexus Launcher)
+      wayland
+      libGL
+      libglvnd
+      vulkan-loader
+      libXcursor
+      libXi
+      freetype
+    ];
 
   programs.gamemode = {
     enable = true;
