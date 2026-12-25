@@ -126,7 +126,8 @@
     enable = true;
     enableVirtualCamera = false;
     package = pkgs.symlinkJoin {
-      name = "obs-studio-jack";
+      pname = "obs-studio-jack";
+      inherit (pkgs.obs-studio) version;
       paths = [ pkgs.obs-studio ];
       nativeBuildInputs = [ pkgs.makeWrapper ];
       postBuild = ''

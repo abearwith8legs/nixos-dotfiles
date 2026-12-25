@@ -24,6 +24,8 @@
       url = "github:Gerg-L/spicetify-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    nixpkgs-vs.url = "github:nixos/nixpkgs/cdaea047fcab9e534ffff5011e32872ec500665d";
   };
 
   outputs = { self, nixpkgs, home-manager, plasma-manager, nix-software-center, spicetify-nix, nix-citizen, ... }@inputs:
@@ -35,6 +37,18 @@
         ./hosts/${hostname}/configuration.nix
 
         nix-citizen.nixosModules.default
+
+        # Temporary: take Vintage Story from a newer nixpkgs
+        ({ ... }: {
+          nixpkgs.overlays = [
+            (final: prev: {
+              vintagestory = (import inputs.nixpkgs-vs {
+                inherit (prev.stdenv.hostPlatform) system;
+                config.allowUnfree = true;
+              }).vintagestory;
+            })
+          ];
+        })
 
         home-manager.nixosModules.home-manager
         {
