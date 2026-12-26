@@ -12,10 +12,10 @@
   programs.rsi-launcher = {
     enable = true;
 
-    # Wrap the launcher inside Gamescope and MangoHud automatically
     preCommands = ''
       export DXVK_HUD=0
       export MANGOHUD=1
+      export WINEDLLOVERRIDES="winemenubuilder.exe=d;nvapi=n;nvapi64=n;winewayland.drv=d"
     '';
   };
 }
